@@ -1,0 +1,27 @@
+{
+  "version": "2.0.0",
+  // On Windows the tasks run in Command Prompt, so PowerShell's script policy cannot block npm.
+  "windows": {
+    "options": { "shell": { "executable": "cmd.exe", "args": ["/d", "/c"] } }
+  },
+  "tasks": [
+    {
+      // Installs the libraries listed in package.json (quick when they are already installed)
+      "label": "Install libraries",
+      "type": "shell",
+      "command": "npm install --no-audit --no-fund",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "shared" }
+    },
+    {
+      "label": "Start BizStock",
+      "type": "shell",
+      "command": "npm start",
+      "options": { "cwd": "${workspaceFolder}" },
+      "dependsOn": "Install libraries",
+      "problemMatcher": [],
+      "isBackground": true
+    }
+  ]
+}

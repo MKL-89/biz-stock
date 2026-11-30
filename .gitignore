@@ -1,0 +1,23 @@
+# Libraries (downloaded by npm install)
+node_modules/
+
+# Live data: database, its working files and backups
+inventory.db*
+*.db
+*.db-shm
+*.db-wal
+backups/
+
+# Project report and share copies (kept off GitHub)
+docs/
+*.docx
+~$*
+BizStock/
+*.zip
+
+# Editor / assistant settings that are personal to this computer
+.claude/
+
+# System files
+.DS_Store
+Thumbs.db

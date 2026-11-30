@@ -1,0 +1,21 @@
+{
+  // Press F5 (or Run > Start Debugging) to install the libraries if needed, start the server and open the browser.
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Start BizStock",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/server.js",
+      "cwd": "${workspaceFolder}",
+      "preLaunchTask": "Install libraries",
+      "console": "integratedTerminal",
+      "skipFiles": ["<node_internals>/**"],
+      "serverReadyAction": {
+        "pattern": "running at (https?://\\S+)",
+        "uriFormat": "%s",
+        "action": "openExternally"
+      }
+    }
+  ]
+}
